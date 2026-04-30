@@ -1,0 +1,14 @@
+python-dotenv
+vnstock
+pandas
+requests
+feedparser
+pytz
+pydantic
+tenacity
+langchain
+langchain-google-genai
+langchain-community
+gradio 
+chromadb 
+sentence-transformers 

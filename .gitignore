@@ -1,0 +1,33 @@
+# External reference repos — not your code
+vnstock_api/
+vn-stock-chatbot/
+guides/
+
+# Lab and instruction markdown files — not needed on GitHub
+Langchain Lab.md
+Tool_1_instruction and plan.md
+ingest_docs.md
+
+# Test results — large JSON, not needed
+test_apis_results.json
+
+# VSCode settings — personal, not shared
+.vscode/
+
+# Environment
+.env
+.conda/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Generated — rebuild on each machine
+chroma_db/
+
+# Mac junk
+.DS_Store
+
+# Logs — keep folder structure only
+logs/*
+!logs/.gitkeep

@@ -1,0 +1,243 @@
+VIETNAM STOCK MARKET — SECTOR OVERVIEW AND KEY STOCKS
+Last updated: April 28, 2026
+Author: Nguyen Truong An Le
+
+========================================================
+SECTION 1: BANKING SECTOR (Ngân hàng)
+========================================================
+
+Why it matters to the VN market:
+- Banking is the index's "gravitational center," 
+accounting for ~35% of total market capitalization.
+- Because Vietnam's capital markets are bank-centric, 
+interest rate changes act as a direct lever on the entire economy's cost of capital 
+and corporate profitability.
+
+Key metrics to watch for banks:
+- NIM (Net Interest Margin): The spread between what a bank earns on loans and what it pays on deposits; 
+the core engine of profitability.
+- NPL Ratio (Non-Performing Loans): The percentage of total loans that are in default; 
+a direct measure of asset quality and credit risk.
+- CAR (Capital Adequacy Ratio): A regulatory buffer of equity against risk-weighted assets; 
+determines a bank's capacity to survive shocks and grow its loan book.
+- LDR (Loan-to-Deposit Ratio): Measures liquidity by comparing total loans to total deposits; 
+high ratios signal potential liquidity stress.
+- CASA Ratio (Current Account Savings Account): The proportion of deposits held in low-interest "checking" accounts; 
+a higher ratio drastically lowers a bank’s cost of funding.
+
+State-owned banks (Big 4):
+  VCB (Vietcombank): The "Gold Standard" of the sector; 
+  leads in asset quality and has the highest CASA ratio due to its dominance in corporate cash management.
+  BID (BIDV): The largest bank by total assets; 
+  acts as a primary lender for massive state industrial projects and infrastructure.
+  CTG (VietinBank): Historically focused on heavy industry and state-owned enterprises; 
+  currently undergoing a major retail pivot to diversify risk.
+  MBB (MB Bank): State-influenced via military ownership; 
+  leads the industry in digital transformation with a massive user base and high agility.
+
+Private banks:
+  TCB (Techcombank): Focuses on high-margin ecosystems (real estate and bond markets) 
+  and commands an elite low-cost funding ratio.
+  ACB (Asia Commercial Bank): Known for extreme conservatism; 
+  maintains some of the cleanest balance sheets with minimal exposure to corporate bonds.
+  VPB (VPBank): High-risk, high-reward model; 
+  aggressively targets consumer finance and unsecured lending to capture premium yields.
+  HDB (HDBank): Leverages a unique ecosystem (aviation, rural farming, and finance) to penetrate underserved retail markets.
+  STB (Sacombank): The market's primary "restructuring play," 
+  currently exiting a decade-long bad-debt cycle to normalize its earnings potential.
+
+What drives banking stock prices:
+- SBV policy rate: floor for deposit costs and interbank liquidity; 
+lower rates -> expand Net Interest Margin (NIM)
+- Credit growth quota: Capped at 15% for 2026, 
+banks with higher Basel II/III compliance and better asset quality receive higher allocations.
+- NPL Cycle: Non-performing loans are a lagging indicator; 
+2026 shows improvement with systemic NPLs stabilizing around 1.85% due to better bad debt recovery.  
+- Real Estate Exposure: Heavily scrutinized due to collateral concentration; SBV now requires real estate lending to grow no faster than a bank’s total credit.
+Current risks:
+[Research: real estate loan exposure, bond market risks post-2022 crisis]
+
+========================================================
+SECTION 2: REAL ESTATE SECTOR (Bất động sản)
+========================================================
+
+Why it matters:
+- The second-largest sector (~8% weight), 
+acting as the highest-beta play on Vietnam’s macroeconomic cycle.
+
+Key metrics:
+- Pre-sales: The value of units sold before a project is finished; 
+the best leading indicator for future revenue and cash flow.
+- Inventory: The total value of unsold or under-construction property; 
+high levels in a stagnant market signal high holding costs and liquidity risk.
+- Land Bank: The total acreage of legally secured land for future projects; 
+represents the long-term revenue pipeline and Net Asset Value (NAV).
+- Gearing Ratio: The ratio of total debt to total assets; 
+indicates a developer’s reliance on borrowed money for expansion.
+- Debt/Equity: Compares a company's total liabilities to shareholder equity; 
+a critical measure of financial leverage and insolvency risk.
+
+Key stocks:
+  VHM — Vinhomes (Vingroup subsidiary — largest developer)
+  NVL — Novaland (high debt, recovery story)
+  PDR — Phat Dat Real Estate
+  KDH — Khang Dien House
+  DXG — Dat Xanh Group
+
+What drives this sector:
+- Land Law Reforms: Resolution 254 (effective Jan 2026) streamlines land recovery and valuation, 
+significantly reducing the timeline for project licensing.
+- Credit Conditions: 
+SBV's 15% credit cap and stricter mortgage appraisal standards dictate the velocity of home sales.
+
+Current context (2026):
+- Deleveraging: Developers have aggressively retired high-cost bond debt since the 2022 crisis; 
+the 2026 "maturity wall" is manageable at $7.62 billion (down 1.7% YoY).
+- Restructuring: Recovery is bifurcated; firms with "clean" legal land banks are attracting FDI, 
+while over-leveraged firms continue asset disposals.
+
+========================================================
+SECTION 3: STEEL AND MATERIALS (Thép và vật liệu)
+========================================================
+
+Dominant company:
+  HPG — Hoa Phat Group
+  - Southeast Asia's largest steel producer; 
+  uniquely vertically integrated with iron ore mines (Australia) and coking coal supply.
+  - HPG serves as the primary proxy for Vietnamese infrastructure and the industrial cycle, 
+  carrying massive weight in the VN-Index.
+
+Other key stocks:
+  HSG — Hoa Sen Group (steel pipes and sheets)
+  NKG — Nam Kim Steel
+
+What drives this sector:
+- Global Inputs: Highly sensitive to Iron Ore (~$102/t) and Coking Coal (~$188/t) prices, plus USD/VND volatility for raw material imports.
+
+- Domestic Demand: Driven by mega-projects like the North-South Expressway and Long Thanh Airport.
+
+Global context:
+- Chinese overcapacity (demand falling to 837m tons in 2026) leads to aggressive, 
+deflationary exports into Vietnam, squeezing local margins.
+
+========================================================
+SECTION 4: TECHNOLOGY AND IT (Công nghệ)
+========================================================
+
+Key stock:
+  FPT — FPT Corporation
+  - Global Demand: Secular growth in offshore software demand from Japan 
+  (targeting $1B revenue by 2027) and the US.
+  - Human Capital: Revenue scales with billable headcount, 
+  supported by a captive talent pipeline from FPT University.
+  - Currency Hedge: Positive exposure to USD/JPY revenue provides a natural margin expansion when the VND weakens.
+
+Other stocks:
+  CMG — CMC Corporation
+  ELC — Electronics company
+
+What drives FPT specifically:
+- Offshore Software Demand: Revenue is powered by digital transformation outsourcing from Japan and the US; F
+PT targets $1B in Japanese revenue by 2027.
+- Headcount & Education: Growth is a linear function of billable headcount; 
+FPT University acts as a captive talent factory to ensure supply and control labor costs.
+- Currency Tailwind: As an exporter, 
+FPT benefits from a weakening VND because it collects revenue in USD/JPY but pays its domestic workforce in VND.
+
+========================================================
+SECTION 5: RETAIL AND CONSUMER (Bán lẻ)
+========================================================
+
+Key stocks:
+  MWG — Mobile World Group (Thế Giới Di Động)
+  - MWG: National leader in electronics (TGDD/DMX) and grocery (BHX). 
+  Recently restructured by closing 150+ stores to reach a critical breakeven point for BHX.
+
+  FRT — FPT Retail
+  - FRT: Valuation is now anchored by Long Châu (2,000+ stores), 
+  the leading pharmaceutical chain in Vietnam.
+
+  PNJ — Phu Nhuan Jewelry
+  - PNJ: Dominant jewelry player; 
+  revenue is highly correlated with rising urban middle-class wealth and gold price volatility.
+
+What drives retail:
+- Consumer Confidence: Tied to urban income growth and GDP per capita milestones.
+- Metrics: Analysts prioritize Same-Store Sales Growth (SSSG) over physical store count to gauge genuine brand health.
+
+========================================================
+SECTION 6: LOGISTICS AND PORTS (Logistics)
+========================================================
+
+Key stocks:
+  GMD — Gemadept Corporation
+  - Vietnam's premier port operator; growth catalyst is the Nam Dinh Vu Phase 3 expansion (adding 650k TEUs).
+
+  VSC — Viet Son Container
+  HAH — Hai An Transport
+
+What drives logistics:
+- Direct beneficiary of "China+1" supply chain shifts.
+- FDI Correlation: Real-time cargo volume scales with factory output from Samsung, Intel, and Apple suppliers.
+
+========================================================
+SECTION 7: SEAFOOD AND AGRICULTURE (Thủy sản)
+========================================================
+
+Key stocks:
+  MPC — Minh Phu Seafood (shrimp — largest shrimp exporter globally)
+  VHC — Vinh Hoan Corporation (pangasius/catfish)
+
+What drives this sector:
+- Trade Policy: US/EU anti-dumping duties (e.g., POR19 ruling) determine market access and competitiveness.
+- Production Risks: Vulnerable to Mekong Delta salinity intrusion, disease outbreaks, 
+and global volatile feed costs (soy/fishmeal).
+- Currency: Almost 100% USD-revenue based; VND weakness is an immediate bottom-line tailwind.
+
+========================================================
+SECTION 8: ENERGY AND UTILITIES (Năng lượng)
+========================================================
+
+Key stocks:
+  GAS — PV Gas (state-owned, gas distribution)
+  POW — PetroVietnam Power
+  REE — Refrigeration Electrical Engineering (hydropower + M&E)
+  PC1 — Power Construction 1 (renewable energy)
+
+What drives this sector:
+- PDP8 Framework: Massive shift toward Solar/Wind (targeting 73GW solar by 2030).
+- Hydrology: Hydropower (REE) is strictly rainfall-dependent; 
+earnings cycle with El Niño/La Niña patterns.
+- Regulation: Retail prices are centrally managed by EVN, 
+impacting the profitability of independent power producers (IPPs).
+
+========================================================
+SECTION 9: HOW TO DO SECTOR ROTATION IN VN MARKET
+========================================================
+
+In the Vietnamese market, capital moves based on the shifting tides of liquidity and policy. 
+When the State Bank of Vietnam (SBV) cuts interest rates, the logic is to rotate into Banking and Real Estate, 
+as cheaper money expands bank margins and makes mortgages more affordable. 
+If the VND weakens, the strategy shifts toward Exporters like Seafood (VHC) and Tech (FPT), 
+while divesting from Importers who suffer from rising costs. 
+When Public Investment ramps up, money flows into Steel (HPG) and Logistics (GMD) to capture infrastructure demand. 
+As Consumer Confidence recovers, rotation favors Retail and Banking due to increased discretionary spending and personal loan growth. 
+Finally, a surge in FDI Inflows dictates a rotation into Industrial Parks and Logistics, which provide the physical infrastructure for the manufacturing boom.
+
+========================================================
+SECTION 10: MARKET CAPITALIZATION CONTEXT
+========================================================
+
+MARKET CAPITALIZATION CONTEXT:
+  Total VN market cap: ~9,613 trillion VND (~$380 billion USD)
+  VN-Index level context: 1,875.84 (Up from historical 1,200–1,300 range due to 2026 Emerging Market upgrade)
+  Sector weights in VN-Index (approximate):
+    Banking: ~35%
+    Real estate: ~18%
+    Steel/Materials: ~9%
+    Technology: ~5%
+    Other: ~32%
+
+========================================================
+END OF DOCUMENT
+========================================================

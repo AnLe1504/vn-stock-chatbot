@@ -1,0 +1,330 @@
+VIETNAM STOCK MARKET — RULES, STRUCTURE, AND REGULATIONS
+Last updated: April 2026
+Source: Compiled from SSC, VNX, HOSE, HNX official documentation
+
+========================================================
+SECTION 1: MARKET STRUCTURE
+========================================================
+
+Vietnam has three stock exchanges under the Vietnam Exchange (VNX) umbrella:
+
+1. HOSE — Ho Chi Minh Stock Exchange (Sở Giao dịch Chứng khoán TP.HCM)
+   - Largest exchange by market capitalization
+   - Tracks the VN-Index (all listed stocks) and VN30 (top 30 by market cap and liquidity)
+   - Lists approximately 400+ companies
+   - Stricter listing requirements: minimum charter capital 30 billion VND,
+     2 consecutive profitable years required
+
+2. HNX — Hanoi Stock Exchange (Sở Giao dịch Chứng khoán Hà Nội)
+   - Tracks the HNX-Index
+   - Also hosts government bonds and corporate bonds market
+   - Lists approximately 300+ companies
+   - Lower listing threshold than HOSE
+
+3. UPCoM — Unlisted Public Company Market
+   - For public companies not yet meeting full listing requirements
+   - Tracks the UPCoM Index
+   - Lower liquidity, higher risk, wider price bands
+   - Often a stepping stone before full HOSE/HNX listing
+
+The State Securities Commission (SSC / Ủy ban Chứng khoán Nhà nước)
+is the primary market regulator, supervised by the Ministry of Finance.
+VSD (Vietnam Securities Depository) handles clearing and settlement.
+
+========================================================
+SECTION 2: TRADING HOURS AND SESSIONS
+========================================================
+
+All times are Vietnam Standard Time (UTC+7).
+
+HOSE trading sessions:
+  ATO (At The Open)        09:00 – 09:15   Orders matched at single opening price
+  Continuous session 1     09:15 – 11:30   Continuous order matching
+  Lunch break              11:30 – 13:00   No trading
+  Continuous session 2     13:00 – 14:30   Continuous order matching
+  ATC (At The Close)       14:30 – 14:45   Orders matched at single closing price
+  Put-through session      14:45 – 15:00   Block trades negotiated directly
+
+HNX trading sessions:
+  Opening continuous       09:00 – 11:30
+  Lunch break              11:30 – 13:00
+  Afternoon continuous     13:00 – 14:30
+  ATC                      14:30 – 14:45
+
+Key concepts:
+- ATO (At The Open): All orders placed before 9:15 AM are queued and
+  matched at a single price that maximizes trading volume. 
+  This opening price is often used as the reference for the day.
+- ATC (At The Close): Same mechanism at day's end. The closing price
+  determined in this session is the official reference price for the
+  next trading day.
+- Reference price: The previous day's closing price. Used to calculate
+  ceiling and floor prices for the next session.
+
+========================================================
+SECTION 3: PRICE LIMITS (CIRCUIT BREAKERS)
+========================================================
+
+Vietnam uses daily price limits to prevent excessive volatility.
+Prices cannot move beyond these bands from the reference price:
+
+  HOSE:   ± 7%   (most common, applies to regular stocks)
+  HNX:    ± 10%
+  UPCoM:  ± 15%
+
+Special cases on HOSE:
+  Newly listed stocks (first session):   ± 20%
+  Re-listed stocks after suspension:     ± 20%
+  Stocks under special control (ST):     ± 5%
+  Covered warrants:                      ± 30%
+
+When a stock hits the ceiling price (giá trần), it means so many buyers
+exist that demand has exhausted supply at the maximum allowed price.
+When a stock hits the floor price (giá sàn), the opposite occurs.
+Trading can continue at ceiling/floor prices — the limit is on price
+movement, not on trading itself.
+
+========================================================
+SECTION 4: SETTLEMENT CYCLE (T+2)
+========================================================
+
+Vietnam operates on a T+2 settlement cycle:
+- T = trade date (the day you buy or sell)
+- Settlement occurs 2 business days after the trade
+- On T+2, shares are transferred to the buyer and cash to the seller
+
+Practical implications:
+- If you sell shares on Monday, cash is available on Wednesday
+- If you buy shares on Monday, you own them on Wednesday
+- You cannot sell shares you bought today until T+2 (Wednesday)
+  because you do not yet have legal ownership
+- This is why short-term traders must plan cash flow carefully
+
+Vietnam is working toward T+1 settlement as part of KRX system improvements.
+The KRX (Korea Exchange technology) trading system went live in May 2025,
+replacing the legacy HoSE-TSE system. KRX enables faster processing
+and is a prerequisite for T+1 settlement in the future.
+
+========================================================
+SECTION 5: FOREIGN OWNERSHIP LIMITS (FOL / ROOM NGOẠI)
+========================================================
+
+Foreign investors face aggregate ownership caps on Vietnamese listed
+companies. This cap is commonly called "room" (phòng ngoại or room ngoại).
+
+Default limit: 49% for most sectors
+
+Sector-specific limits:
+  Banking and credit institutions:  30% aggregate
+    (individual strategic investor: up to 15%, with PM approval up to 20%)
+  Aviation:                         34%
+  Real estate:                      50% for some companies
+  Defense and security:             0% (no foreign ownership)
+  Publishing and media:             0%
+  Certain logistics/shipping:       49% or restricted
+  Securities companies:             49% (some allow up to 100%)
+
+When "room = 0":
+- Foreign investors cannot purchase additional shares on the exchange
+- They can still sell shares they already own
+- "Full room" stocks often trade at a premium because foreign demand
+  exceeds available supply
+- Example: VCB (Vietcombank) frequently has zero or near-zero foreign room
+
+Foreign Room Calculation:
+  Foreign room = (FOL % × total shares) − current foreign holdings
+  Published daily by VSD
+
+Room data in vnstock price_board output:
+  board['foreign_room'] column shows remaining room in shares
+  board['foreign_buy_volume'] and ['foreign_sell_volume'] show daily flows
+
+Impact on stock selection:
+- Stocks with remaining foreign room attract more international capital
+- Stocks at full room may have compressed valuations due to limited
+  foreign buyer access
+- FTSE and MSCI index inclusion requires adequate foreign accessibility
+
+========================================================
+SECTION 6: ORDER TYPES
+========================================================
+
+Limit Order (LO): Buy or sell at a specified price or better.
+  Most common order type. Works in continuous and ATC sessions.
+
+Market Order (MP — Market Price): Execute immediately at best available price.
+  Available only in continuous sessions. High risk of slippage in
+  illiquid stocks.
+
+ATO Order: Placed specifically for the opening ATO session.
+  Only valid 09:00–09:15. Converted to limit or cancelled if unmatched.
+
+ATC Order: Placed specifically for the closing ATC session.
+  Only valid 14:30–14:45. Converted to limit or cancelled if unmatched.
+
+Put-Through Order (PT): Block trade agreed between two parties directly.
+  For large transactions. Executed in put-through session 14:45–15:00.
+
+========================================================
+SECTION 7: MARKET INDICES
+========================================================
+
+VN-Index:
+  - Market-cap weighted index of all HOSE-listed stocks
+  - Base value: 100 points on July 28, 2000
+  - Most followed index by domestic and foreign investors
+  - Includes dividends reinvestment in calculation
+
+VN30 Index:
+  - 30 largest and most liquid stocks on HOSE
+  - Reviewed and rebalanced quarterly (January, April, July, October)
+  - Represents approximately 80% of HOSE market capitalization
+  - Used as basis for VN30F futures contracts
+
+HNX-Index: All stocks on HNX, market-cap weighted
+
+HNX30: 30 largest stocks on HNX
+
+UPCoM Index: All UPCoM stocks
+
+VN Diamond: Stocks with available foreign room (not at FOL cap)
+VN Finlead: Financial sector leaders
+VN100: Top 100 stocks combining VN30 + HNX30 + 40 others
+
+========================================================
+SECTION 8: CORPORATE ACTIONS
+========================================================
+
+Dividend distribution in Vietnam:
+  Cash dividends: Paid in VND. Common for mature companies.
+    Ex-dividend date: shares trade ex-dividend, price typically drops
+    by approximately the dividend amount on this date.
+  Stock dividends: New shares issued to existing shareholders.
+    Increases share count, dilutes EPS but not immediate cash outflow.
+  Bonus shares: Free shares from retained earnings. Common in Vietnam.
+
+Rights issues (phát hành quyền mua):
+  Existing shareholders get rights to buy new shares at below-market price.
+  Can increase charter capital significantly.
+
+ESOP (Employee Stock Ownership Plan):
+  Companies issue shares to employees below market price.
+  Lockup period typically 1 year. Creates selling pressure on unlock.
+
+Suspension and special control:
+  SSC can suspend a stock (trading halt) pending material disclosure.
+  Special control (ST prefix) applied to financially distressed companies.
+  Delisting occurs after prolonged losses or regulatory violations.
+
+========================================================
+SECTION 9: FTSE RUSSELL UPGRADE (2025)
+========================================================
+
+In October 2025, FTSE Russell added Vietnam to the Watch List for
+potential upgrade from Frontier Market to Emerging Market status.
+
+Current status: Frontier Market
+Target status: Emerging Market
+
+Why this matters:
+  - Emerging market ETFs (e.g. iShares MSCI EM, Vanguard FTSE EM)
+    would be required to hold Vietnamese stocks
+  - Estimated $1.5–2.5 billion in passive inflows upon full inclusion
+  - Improved liquidity, lower cost of capital for Vietnamese companies
+  - Higher valuation multiples as international institutional access improves
+
+Remaining criteria Vietnam must meet:
+  1. Streamline non-resident investor registration (currently requires
+     local custodian bank and lengthy approval process)
+  2. Pre-funding requirements: foreigners currently must have funds
+     deposited before placing buy orders (DVP — Delivery vs Payment reform needed)
+  3. Settlement consistency and failed trade handling improvement
+  4. Foreign room expansion in key sectors, especially banking
+
+KRX system (live May 2025) addresses criteria 3 and 4 partially.
+Full upgrade decision expected 2026–2027.
+
+Stocks most impacted by FTSE inclusion:
+  VN30 constituents — mandatory holdings for EM index trackers
+  Especially: VCB, BID, CTG, VHM, FPT, HPG, MBB, TCB
+
+========================================================
+SECTION 10: TAX AND REGULATORY FRAMEWORK
+========================================================
+
+Withholding tax on dividends:
+  Individual investors: 5% withholding tax on cash dividends
+  Institutional investors: varies by entity type and tax treaties
+
+Capital gains tax:
+  Individual investors: 0.1% of transaction value (not profit)
+    Applied on every sell transaction regardless of gain or loss
+  Institutional investors: 20% corporate tax on net profit from trading
+
+Foreign investor tax:
+  Same 0.1% transaction tax
+  Dividend withholding: typically 5% (may vary by treaty country)
+
+SSC disclosure requirements:
+  Material events must be disclosed within 24 hours:
+    Major contract awards, ownership changes >1%, management changes,
+    earnings divergence >10% from guidance, legal proceedings
+  Quarterly reports (BCTC): within 30 days of quarter end
+  Annual reports: within 90 days of year end (audited)
+  Insider trading blackout: 1 week before and after earnings release
+
+========================================================
+SECTION 11: ACCOUNTING STANDARDS (VAS vs IFRS)
+========================================================
+
+Most Vietnamese companies report under VAS (Vietnamese Accounting Standards),
+not IFRS. Key differences that affect financial analysis:
+
+Revenue recognition:
+  VAS: Often recognized upon invoice, not necessarily upon delivery
+  IFRS 15: Risk and reward transfer required
+  Impact: Real estate companies recognize revenue on handover, not
+  percentage-of-completion (same as IFRS in this case for VN)
+
+Financial instruments:
+  VAS: No equivalent of IFRS 9 Expected Credit Loss (ECL) model
+  Banks: Loan loss provisioning follows SBV Circular 02/2023
+  Impact: Bank NPL ratios under VAS may understate true credit risk
+
+Consolidation:
+  VAS: Control-based similar to IFRS 10
+  Key difference: some subsidiaries may be excluded under VAS criteria
+
+Leases:
+  VAS: No equivalent of IFRS 16. Operating leases remain off-balance sheet.
+  Impact: Companies with significant operating leases (retail, aviation)
+  show lower leverage than IFRS equivalents
+
+How to interpret VAS financials:
+  - Always check audit opinion — qualified audits are a red flag
+  - Compare to peers using same standards
+  - For banks, focus on SBV regulatory ratios (CAR, NPL) not VAS net income
+  - Real estate: pre-sales (đặt cọc) not shown as revenue until handover
+
+========================================================
+SECTION 12: MARGIN TRADING AND LEVERAGE
+========================================================
+
+Margin trading (giao dịch ký quỹ) is allowed for eligible stocks:
+  Initial margin: typically 50% (buy 100 shares, put up 50% in cash)
+  Maintenance margin: 30% — if equity falls below, margin call issued
+  Maximum leverage: 2:1 (double your capital)
+
+Stocks eligible for margin:
+  SSC publishes a monthly list of margin-eligible stocks
+  Generally: sufficient liquidity, not under special control,
+  not newly listed, not on SSC watchlist
+
+Impact on market volatility:
+  Margin calls during corrections amplify selling pressure
+  Vietnam experienced significant margin-driven declines in 2022
+  (VN-Index fell ~35% peak to trough, partly margin-call driven)
+
+========================================================
+END OF DOCUMENT
+========================================================

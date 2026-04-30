@@ -1,0 +1,283 @@
+======================================================================
+VN STOCK BOT — WORKING API REFERENCE
+======================================================================
+Last verified:  2026-04-28
+Python env:     3.11.13 (/opt/miniconda3/envs/py311)
+Test script:    test_apis.py
+Raw results:    test_apis_results.json
+
+This is the build manifest. Every endpoint listed below is verified
+working as of the date above. Use this as the spec for tool
+implementation — do not call anything not on this list.
+
+======================================================================
+DATA SOURCE MAP
+======================================================================
+
+  TOOL 1: get_stock_price          →  vnstock.Quote               (KBS)
+  TOOL 2: get_financial_data       →  vnstock.Finance             (KBS)
+  TOOL 3: get_market_movers        →  vnstock.Trading.price_board (KBS)
+                                      sorted client-side from VN30 list
+  TOOL 4: get_macro_data           →  World Bank API              (HTTP)
+  TOOL 5: get_market_news          →  feedparser + RSS            (HTTP)
+  TOOL 6: search_market_knowledge  →  ChromaDB local RAG          (built
+                                      from docs/ via ingest_docs.py)
+
+  LLM:                             →  Google Gemini  model="gemini-2.5-flash"
+                                      via langchain_google_genai
+                                      key in .env as GOOGLE_API_KEY
+
+  Distinct external sources used:  4
+    A. vnstock        (Tools 1, 2, 3)
+    B. World Bank API (Tool 4)
+    C. RSS feeds      (Tool 5)
+    D. ChromaDB RAG   (Tool 6)
+  Rubric requirement: ≥3 distinct data sources. Met.
+
+======================================================================
+PYTHON DEPENDENCIES
+======================================================================
+
+  vnstock                3.5.1
+  pytz                   (transitive — vnstock needs it; install explicitly)
+  feedparser             6.0.12
+  requests               (built-in to vnstock chain, also direct for World Bank)
+  python-dotenv          1.2.2
+  langchain-google-genai 3.2.0
+  langchain-core         1.3.2
+  chromadb               (for Tool 6 — install when building RAG)
+  sentence-transformers  (for Tool 6 — multilingual embeddings)
+
+  REMOVED from plan: vietfin, vnquant (both unusable as of test date).
+
+======================================================================
+TOOL 1 — get_stock_price (vnstock.Quote, source='KBS')
+======================================================================
+
+Import:
+  from vnstock import Quote
+
+Verified working calls:
+
+  # Daily history with explicit date range
+  Quote(symbol='VCB', source='KBS').history(
+      start='2025-01-01', end='2025-04-27', interval='1D')
+    → DataFrame, 6 cols: time, open, high, low, close, volume
+
+  # Weekly interval works
+  Quote(symbol='VCB', source='KBS').history(
+      start='2025-01-01', end='2025-04-27', interval='1W')
+
+  # Intraday tick data
+  Quote(symbol='VCB', source='KBS').intraday(page_size=50)
+    → 5 cols: time, price, volume, match_type, id
+
+  # Index price history (same Quote interface)
+  Quote(symbol='VNINDEX', source='KBS').history(
+      start='2025-01-01', end='2025-04-27', interval='1D')
+
+Constraints:
+  - Use source='KBS'. The 'VCI' source is blocked on cloud hosts.
+  - Length-shorthand argument was unreliable in tests — pass explicit
+    start/end ISO date strings.
+  - Futures contracts (e.g. VN30F1M) FAIL on KBS. Stocks only.
+
+======================================================================
+TOOL 2 — get_financial_data (vnstock.Finance, source='KBS')
+======================================================================
+
+Import:
+  from vnstock import Finance
+
+Verified working call:
+
+  Finance(symbol='FPT', source='KBS').income_statement(period='quarter')
+    → DataFrame; rows are line items, columns are time periods
+    Period column format: '2025-Q4', '2025-Q3', etc.
+
+KNOWN FLAKY: balance_sheet, cash_flow, ratio, and income_statement
+(year period) intermittently raise ConnectionError from the KBS
+endpoint. Required mitigation for Tool 2:
+
+  - Wrap every Finance.* call in tenacity retry: 3 attempts,
+    exponential backoff (1s → 2s → 4s).
+  - On final failure, return a graceful error message to the agent
+    rather than raising — the LLM can apologize to the user.
+
+Method signatures (call once retry is in place):
+  Finance(symbol=X, source='KBS').income_statement(period='quarter'|'year')
+  Finance(symbol=X, source='KBS').balance_sheet  (period='quarter'|'year')
+  Finance(symbol=X, source='KBS').cash_flow      (period='quarter'|'year')
+  Finance(symbol=X, source='KBS').ratio          (period='quarter'|'year')
+
+To extract a specific metric, filter the DataFrame by item_id, e.g.:
+  df[df['item_id'] == 'net_profit']
+
+======================================================================
+TOOL 3 — get_market_movers (computed from price_board)
+======================================================================
+
+There is no built-in gainers/losers endpoint that works. Build the tool
+by ranking a live VN30 price board client-side.
+
+Imports:
+  from vnstock import Listing, Trading
+
+Implementation pattern:
+
+  # Get VN30 ticker list (~30 symbols)
+  vn30_df = Listing(source='KBS').symbols_by_group('VN30')
+  vn30 = vn30_df['symbol'].tolist() if hasattr(vn30_df, 'columns') else list(vn30_df)
+
+  # Live snapshot of all 30
+  board = Trading(source='KBS', symbol='VCB').price_board(symbols_list=vn30)
+
+  # Rank
+  gainers = board.sort_values('percent_change', ascending=False).head(5)
+  losers  = board.sort_values('percent_change', ascending=True ).head(5)
+  active  = board.sort_values('volume_accumulated', ascending=False).head(5)
+
+price_board column names (verified, 30 cols):
+  symbol, time, exchange,
+  ceiling_price, floor_price, reference_price,
+  open_price, high_price, low_price, close_price, average_price,
+  volume_accumulated, total_value,
+  price_change, percent_change,
+  bid_price_1..3, bid_vol_1..3,
+  ask_price_1..3, ask_vol_1..3,
+  foreign_buy_volume, foreign_sell_volume, foreign_room
+
+Use these exact column names — they differ from older docs.
+
+======================================================================
+TOOL 4 — get_macro_data (World Bank API, raw HTTP)
+======================================================================
+
+No library. No API key.
+
+Endpoint pattern:
+  https://api.worldbank.org/v2/country/VN/indicator/{CODE}?format=json&mrv=5
+
+Verified working indicators:
+
+  CODE                    LABEL
+  ----------------------  --------------------------
+  NY.GDP.MKTP.KD.ZG       GDP growth rate (%)
+  FP.CPI.TOTL.ZG          Inflation, CPI (%)
+  SL.UEM.TOTL.ZS          Unemployment rate (%)
+  FR.INR.LEND             Lending interest rate (%)
+  NY.GDP.PCAP.KD          GDP per capita (USD, constant)
+  BX.KLT.DINV.CD.WD       FDI net inflows (USD)
+
+Parsing (mandatory pattern):
+
+  import requests
+  url = f"https://api.worldbank.org/v2/country/VN/indicator/{code}?format=json&mrv=5"
+  r = requests.get(url, timeout=10)
+  r.raise_for_status()
+  data = r.json()                # list of length 2: [metadata, entries]
+  entries = data[1]              # actual data is at index 1
+  non_null = [e for e in entries if e.get('value') is not None]
+  latest = non_null[0]           # entries are newest-first
+  # latest['date'] = year string, latest['value'] = float
+
+Always filter nulls — recent years can return None.
+
+======================================================================
+TOOL 5 — get_market_news (feedparser RSS)
+======================================================================
+
+Import:
+  import feedparser
+
+Verified feeds (all parse, all return entries with .title and .link):
+
+  CafeF stocks        https://cafef.vn/thi-truong-chung-khoan.rss
+  CafeF finance       https://cafef.vn/tai-chinh-ngan-hang.rss
+  VnExpress business  https://vnexpress.net/rss/kinh-doanh.rss
+  VnExpress finance   https://vnexpress.net/rss/kinh-te.rss
+
+Pattern:
+  feed = feedparser.parse(url)
+  for entry in feed.entries[:5]:
+      entry.title          # str
+      entry.link           # str
+      entry.published      # str (RFC 822 date)
+
+Suggested behavior: pull top 5 from each of two feeds, dedupe by title,
+return as a numbered list with source attribution.
+
+======================================================================
+LLM — Google Gemini
+======================================================================
+
+Verified working model: gemini-2.5-flash
+
+  from langchain_google_genai import ChatGoogleGenerativeAI
+  from langchain_core.messages import HumanMessage
+  import os
+  from dotenv import load_dotenv
+  load_dotenv()
+
+  llm = ChatGoogleGenerativeAI(
+      model='gemini-2.5-flash',
+      google_api_key=os.getenv('GOOGLE_API_KEY'),
+      temperature=0.2,
+  )
+  response = llm.invoke([HumanMessage(content='...')])
+  text = response.content        # str
+
+Notes:
+  - gemini-flash-latest also works but returns a structured content
+    object (list of dicts) instead of a plain string. Sticking with
+    gemini-2.5-flash keeps response.content a simple str.
+  - gemini-2.0-flash currently rate-limited on this project — avoid.
+  - GOOGLE_API_KEY is in .env (gitignored). Never hardcode.
+
+======================================================================
+SUPPORTING vnstock CALLS (verified, optional but useful)
+======================================================================
+
+These passed testing and may enrich tools or system prompt context, but
+are not required for the 6 core tools.
+
+  Listing(source='KBS').all_symbols()              # 1,557 tickers
+  Listing(source='KBS').symbols_by_exchange('HOSE')
+  Listing(source='KBS').symbols_by_group('VN30')   # used by Tool 3
+  Listing(source='KBS').symbols_by_industries()
+
+  Company(symbol='VCB', source='KBS').overview()
+  Company(symbol='VCB', source='KBS').shareholders()
+  Company(symbol='VCB', source='KBS').officers()
+  Company(symbol='VCB', source='KBS').news()
+  Company(symbol=X,    source='KBS').subsidiaries()
+  Company(symbol=X,    source='KBS').ownership()
+  Company(symbol=X,    source='KBS').capital_history()
+
+  from vnstock.explorer.misc.gold_price import sjc_gold_price
+  from vnstock.explorer.misc.exchange_rate import vcb_exchange_rate
+  sjc_gold_price()                       # SJC gold buy/sell
+  vcb_exchange_rate(date='YYYY-MM-DD')   # VCB official FX
+
+  from vnstock import Vnstock
+  Vnstock().fx(symbol='USDVND', source='MSN').quote.history(start, end)
+  Vnstock().crypto(symbol='BTC', source='MSN').quote.history(start, end)
+  Vnstock().world_index(symbol='DJI', source='MSN').quote.history(start, end)
+
+======================================================================
+BUILD ORDER
+======================================================================
+
+  1. Tool 4  (World Bank)   — simplest, no library quirks
+  2. Tool 5  (RSS)          — also simple
+  3. Tool 1  (Quote)        — core, well-behaved
+  4. Tool 3  (movers)       — depends on Tool 1 patterns
+  5. Tool 2  (Finance)      — needs retry wrapper
+  6. Tool 6  (RAG)          — last; needs ingest_docs.py + ChromaDB
+
+Each tool: write standalone, test in isolation, then wire into
+agent.py only after it returns clean output.
+
+======================================================================
+END
+======================================================================
