@@ -105,18 +105,24 @@ def respond(message: str, history: list) -> str:
 
     # ── Call the agent ─────────────────────────────────────────────────────────
     # chat() in agent.py picks the right tool, runs it, and returns a plain string.
-    # We pass history because chat()'s signature requires it, but the function
-    # ignores it — conversation context lives inside the MemorySaver.
-    reply = chat(message, history)
+    # Wrapped in try/except so quota errors (429) return a readable message instead
+    # of crashing the entire Gradio process on HuggingFace Spaces.
+    try:
+        reply = chat(message, history)
+    except Exception as e:
+        err = str(e)
+        if "429" in err or "RESOURCE_EXHAUSTED" in err or "quota" in err.lower():
+            reply = (
+                "The AI is temporarily rate-limited (Gemini free-tier quota reached). "
+                "Please wait 1–2 minutes and try again."
+            )
+        else:
+            reply = f"An error occurred: {type(e).__name__}. Please try again."
 
     # ── Log AFTER getting the reply ────────────────────────────────────────────
-    # We log after, not before, so the log entry contains the actual output.
-    # If the agent crashes, no partial entry is written.
     log_conversation(message, reply)
 
     # ── Return the reply to Gradio ─────────────────────────────────────────────
-    # Gradio takes this string and renders it as the assistant's chat bubble.
-    # Nothing else needed — Gradio handles appending it to history automatically.
     return reply
 
 

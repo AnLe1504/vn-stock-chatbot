@@ -103,8 +103,7 @@ def _build_agent():
     # temperature=0.2 keeps answers factual and consistent (0=deterministic, 1=creative).
     # google_api_key reads GOOGLE_API_KEY from the environment (set by load_dotenv).
     llm = ChatGoogleGenerativeAI(
-        model="gemini-2.5-flash",                        # free tier: 15 RPM / 1500 RPD
-                                                         # gemini-2.5-flash = 10 RPM only
+        model="gemini-2.5-flash",                        # free tier: 20 RPD; create new API key if exhausted
         temperature=0.2,                                  # low temp = factual answers
         google_api_key=os.getenv("GOOGLE_API_KEY"),      # never hardcode secrets
     )
