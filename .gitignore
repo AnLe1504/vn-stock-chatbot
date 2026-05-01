@@ -24,6 +24,7 @@ __pycache__/
 
 # Generated — rebuild on each machine
 chroma_db/
+# faiss_index/ is committed to repo (144KB) so HF Spaces can load it without rebuilding
 
 # Mac junk
 .DS_Store

@@ -7,8 +7,12 @@ pytz
 pydantic
 tenacity
 langchain
+langchain-core
 langchain-google-genai
 langchain-community
-gradio 
-chromadb 
-sentence-transformers 
+langchain-huggingface
+langchain-text-splitters
+langgraph
+gradio
+faiss-cpu
+sentence-transformers

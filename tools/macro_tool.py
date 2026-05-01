@@ -116,60 +116,111 @@ def get_macro_data(query: str = "") -> str:
     # ways; this is a simple "if any of these substrings appear, focus on
     # this indicator." Order matters slightly: the FIRST match wins.
     KEYWORD_MAP = {
-       # GDP growth rate
-        "gdp growth":       "GDP growth rate",
-        "growth":           "GDP growth rate",
-        "economic growth":  "GDP growth rate",
-        "gdp":              "GDP growth rate",
-        "output growth":    "GDP growth rate",
+        # ── GDP growth rate (English) ──────────────────────────────────────────
+        "gdp growth":           "GDP growth rate",
+        "growth":               "GDP growth rate",
+        "economic growth":      "GDP growth rate",
+        "gdp":                  "GDP growth rate",
+        "output growth":        "GDP growth rate",
 
-        # Inflation (CPI)
-        "inflation":        "Inflation (CPI)",
-        "cpi":              "Inflation (CPI)",
-        "price":            "Inflation (CPI)",
-        "cost of living":   "Inflation (CPI)",
-        "consumer prices":  "Inflation (CPI)",
-        "purchasing power": "Inflation (CPI)",
+        # ── GDP growth rate (Vietnamese) ───────────────────────────────────────
+        # "tăng trưởng" = growth; "kinh tế" = economy
+        "tăng trưởng gdp":      "GDP growth rate",
+        "tăng trưởng kinh tế":  "GDP growth rate",
+        "tăng trưởng":          "GDP growth rate",
+        "kinh tế tăng":         "GDP growth rate",
+        "tốc độ tăng":          "GDP growth rate",
 
-        # Unemployment rate
-        "unemployment":     "Unemployment rate",
-        "jobless":          "Unemployment rate",
-        "job market":       "Unemployment rate",
-        "labor market":     "Unemployment rate",
-        "jobs":             "Unemployment rate",
-        "employment rate":  "Unemployment rate",
+        # ── Inflation (CPI) (English) ──────────────────────────────────────────
+        "inflation":            "Inflation (CPI)",
+        "cpi":                  "Inflation (CPI)",
+        "price":                "Inflation (CPI)",
+        "cost of living":       "Inflation (CPI)",
+        "consumer prices":      "Inflation (CPI)",
+        "purchasing power":     "Inflation (CPI)",
 
-        # Lending interest rate
-        "interest":         "Lending interest rate",
-        "lending":          "Lending interest rate",
-        "borrowing cost":   "Lending interest rate",
-        "loan rate":        "Lending interest rate",
-        "prime rate":       "Lending interest rate",
-        "bank rate":        "Lending interest rate",
+        # ── Inflation (CPI) (Vietnamese) ───────────────────────────────────────
+        # "lạm phát" = inflation; "giá cả" = prices; "chỉ số giá" = price index
+        "lạm phát":             "Inflation (CPI)",
+        "giá cả":               "Inflation (CPI)",
+        "chỉ số giá":           "Inflation (CPI)",
+        "giá tiêu dùng":        "Inflation (CPI)",
+        "chi phí sinh hoạt":    "Inflation (CPI)",
 
-        # GDP per capita
-        "per capita":       "GDP per capita",
-        "income per head":  "GDP per capita",
-        "wealth per person":"GDP per capita",
-        "living standard":  "GDP per capita",
-        "average income":   "GDP per capita",
+        # ── Unemployment rate (English) ────────────────────────────────────────
+        "unemployment":         "Unemployment rate",
+        "jobless":              "Unemployment rate",
+        "job market":           "Unemployment rate",
+        "labor market":         "Unemployment rate",
+        "jobs":                 "Unemployment rate",
+        "employment rate":      "Unemployment rate",
 
-        # FDI net inflows
-        "fdi":              "FDI net inflows",
-        "foreign invest":   "FDI net inflows",
-        "foreign capital":  "FDI net inflows",
-        "direct investment":"FDI net inflows",
-        "capital inflows":  "FDI net inflows",
+        # ── Unemployment rate (Vietnamese) ─────────────────────────────────────
+        # "thất nghiệp" = unemployment; "việc làm" = employment/jobs
+        "thất nghiệp":          "Unemployment rate",
+        "tỷ lệ thất nghiệp":    "Unemployment rate",
+        "việc làm":             "Unemployment rate",
+        "thị trường lao động":  "Unemployment rate",
 
-        # Exports of goods and services (% of GDP)
-        "export intensity": "Exports (% of GDP)",
-        "exports as % of gdp": "Exports (% of GDP)",
-        "trade openness":   "Exports (% of GDP)",
-        "export share":     "Exports (% of GDP)",
-        "export gdp":       "Exports (% of GDP)",
-        "total exports":    "Exports (% of GDP)",
-        "export":       "Exports (% of GDP)",
-        }
+        # ── Lending interest rate (English) ────────────────────────────────────
+        "interest":             "Lending interest rate",
+        "lending":              "Lending interest rate",
+        "borrowing cost":       "Lending interest rate",
+        "loan rate":            "Lending interest rate",
+        "prime rate":           "Lending interest rate",
+        "bank rate":            "Lending interest rate",
+
+        # ── Lending interest rate (Vietnamese) ─────────────────────────────────
+        # "lãi suất" = interest rate; "lãi vay" = loan interest
+        "lãi suất":             "Lending interest rate",
+        "lãi vay":              "Lending interest rate",
+        "lãi suất cho vay":     "Lending interest rate",
+        "chi phí vay":          "Lending interest rate",
+
+        # ── GDP per capita (English) ───────────────────────────────────────────
+        "per capita":           "GDP per capita",
+        "income per head":      "GDP per capita",
+        "wealth per person":    "GDP per capita",
+        "living standard":      "GDP per capita",
+        "average income":       "GDP per capita",
+
+        # ── GDP per capita (Vietnamese) ────────────────────────────────────────
+        # "đầu người" = per person/capita; "bình quân" = average
+        "bình quân đầu người":  "GDP per capita",
+        "gdp đầu người":        "GDP per capita",
+        "thu nhập bình quân":   "GDP per capita",
+        "mức sống":             "GDP per capita",
+        "thu nhập":             "GDP per capita",
+
+        # ── FDI net inflows (English) ──────────────────────────────────────────
+        "fdi":                  "FDI net inflows",
+        "foreign invest":       "FDI net inflows",
+        "foreign capital":      "FDI net inflows",
+        "direct investment":    "FDI net inflows",
+        "capital inflows":      "FDI net inflows",
+
+        # ── FDI net inflows (Vietnamese) ───────────────────────────────────────
+        # "đầu tư trực tiếp nước ngoài" = foreign direct investment
+        "đầu tư trực tiếp":     "FDI net inflows",
+        "vốn ngoại":            "FDI net inflows",
+        "đầu tư nước ngoài":    "FDI net inflows",
+        "vốn fdi":              "FDI net inflows",
+
+        # ── Exports (% of GDP) (English) ───────────────────────────────────────
+        "export intensity":     "Exports (% of GDP)",
+        "exports as % of gdp":  "Exports (% of GDP)",
+        "trade openness":       "Exports (% of GDP)",
+        "export share":         "Exports (% of GDP)",
+        "export gdp":           "Exports (% of GDP)",
+        "total exports":        "Exports (% of GDP)",
+        "export":               "Exports (% of GDP)",
+
+        # ── Exports (% of GDP) (Vietnamese) ───────────────────────────────────
+        # "xuất khẩu" = exports; "kim ngạch" = trade volume
+        "xuất khẩu":            "Exports (% of GDP)",
+        "kim ngạch xuất":       "Exports (% of GDP)",
+        "hàng xuất":            "Exports (% of GDP)",
+    }
 
     # Find the first keyword in the query that matches one of our indicators.
     # If none match, `selected` stays None and we fetch ALL indicators below.
