@@ -142,33 +142,35 @@ def _build_agent():
 # PUBLIC: CHAT INTERFACE
 # ─────────────────────────────────────────────────────────────────────────────
 
-def chat(user_message: str, history: list) -> str:
+def chat(user_message: str, history: list, thread_id: str = None) -> str:
     """
     Send one user message to the agent and return the agent's reply as a string.
-    Called by app.py on every Gradio chat turn.
+    Called by app.py on every Gradio chat turn, and by api.py for Jarvis calls.
 
     Args:
         user_message (str): the text the user just typed
         history (list): Gradio history list — ignored here because
                         the checkpointer handles context via thread_id.
+        thread_id (str): optional session ID. When api.py calls this on behalf
+                         of Jarvis, it passes Jarvis's own session ID so each
+                         Jarvis user gets isolated memory. When app.py calls
+                         this (Gradio UI), thread_id is None and the global
+                         _thread_id is used instead.
     Returns:
         str: the agent's reply as a plain string, ready for Gradio or print().
     """
     global _agent  # reference the module-level variable
 
     # ── Lazy initialization ────────────────────────────────────────────────────
-    # Build the agent once on the first call, then reuse the same compiled graph.
-    # The checkpointer (not the agent object) holds the actual conversation history,
-    # so rebuilding the agent would NOT reset memory — but it would waste time
-    # recompiling the graph on every message.
     if _agent is None:
         _agent = _build_agent()
 
     # ── Set up memory routing ──────────────────────────────────────────────────
-    # config tells the checkpointer which "drawer" to read/write messages from.
-    # Two calls with the same thread_id share the same message history.
-    # reset_chat() changes _thread_id to a new UUID, effectively starting fresh.
-    config = {"configurable": {"thread_id": _thread_id}}
+    # If Jarvis passed an explicit thread_id, use it — that keeps each Jarvis
+    # user's conversation isolated. Otherwise fall back to the global _thread_id
+    # used by the Gradio UI session.
+    active_thread = thread_id if thread_id else _thread_id
+    config = {"configurable": {"thread_id": active_thread}}
 
     # ── Invoke the agent ───────────────────────────────────────────────────────
     # Input format in LangChain 1.x: {"messages": [{"role": "user", "content": "..."}]}

@@ -16,3 +16,5 @@ langgraph
 gradio
 faiss-cpu
 sentence-transformers
+fastapi
+uvicorn
